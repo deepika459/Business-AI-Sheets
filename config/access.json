@@ -1,0 +1,4 @@
+{
+  "everyone": ["sales_orders", "stock_levels", "marketing_spend"],
+  "managers": ["staff_salaries", "profit_and_loss"]
+}

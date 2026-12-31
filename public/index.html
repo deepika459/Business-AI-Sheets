@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Insight AI</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23c9157a'/%3E%3Cpath d='M9 23v-6M16 23V9M23 23v-10' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="top">
+  <button class="brand" id="home" title="Go to Overview"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 23v-6M16 23V9M23 23v-10"/></svg>Business Insight <b>AI</b></button>
+  <div class="file" id="file-info"></div>
+  <button class="btn main" id="chat-open" hidden>💬 Ask AI</button>
+  <div class="me-box"><button id="me" aria-expanded="false" aria-controls="me-card" hidden></button><section id="me-card" aria-label="Your profile" hidden></section></div>
+</header>
+<div class="shell">
+  <nav id="nav" aria-label="Pages"></nav>
+  <main id="main" tabindex="-1"></main>
+  <aside id="chat" aria-label="Ask AI" hidden></aside>
+</div>
+<input type="file" id="picker" accept=".xlsx,.xls,.xlsm,.csv,.pdf" hidden>
+<div id="toast" role="alert"></div>
+<noscript>Please turn on JavaScript to use this website.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "business-insight-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Turn Excel, CSV and PDF files into easy charts, with an AI chat helper.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "express": "^5.3.0",
+    "mysql2": "^3.27.0",
+    "pdfjs-dist": "^6.5.438",
+    "pg": "^8.23.1",
+    "sql.js": "^1.17.0",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
+    "zod": "^4.6.7"
+  }
+}
