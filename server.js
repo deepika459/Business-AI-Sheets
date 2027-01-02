@@ -39,9 +39,12 @@ const app = express();
 app.disable('x-powered-by');
 app.use((req, res, next) => {
   // Only this computer's own pages may talk to the server.
+  const hosted = Boolean(process.env.VERCEL);
   const ok = [`localhost:${PORT}`, `127.0.0.1:${PORT}`];
-  if (!ok.includes(req.headers.host)) return res.status(403).end();
-  if (req.headers.origin && !ok.some((h) => req.headers.origin === `http://${h}`)) return res.status(403).end();
+  if (!hosted && !ok.includes(req.headers.host)) return res.status(403).end();
+  // Pages may only call their own server.
+  const own = `${hosted ? 'https' : 'http'}://${req.headers.host}`;
+  if (req.headers.origin && req.headers.origin !== own) return res.status(403).end();
   res.set({
     'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
     'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-cache',
@@ -53,6 +56,12 @@ app.use('/vendor/pdf', express.static(path.join(here, 'node_modules/pdfjs-dist/l
 app.use(express.static(path.join(here, 'public')));
 app.use('/api', (req, res, next) => (req.method === 'POST' && !req.is('application/json') ? res.status(415).end() : next()), express.json({ limit: '1mb' }));
 
+// The public site must not accept keys or real database logins from visitors.
+if (process.env.VERCEL) {
+  const off = (res) => res.status(403).json({ error: 'This is turned off on the public website.' });
+  app.post('/api/connect', (req, res) => off(res));
+  app.post('/api/db/connect', (req, res, next) => (req.body?.type === 'example' ? next() : off(res)));
+}
 app.get('/api/status', async (req, res) => res.json({ connected: await checkConnection() }));
 
 // ---- who is using the site, and the database ----
